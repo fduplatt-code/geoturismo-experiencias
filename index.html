@@ -8,10 +8,14 @@
   <style>
     :root{--yellow:#f4c430;--orange:#ff8a00;--green:#25d366;--ink:#0c1210;--paper:#f5f2eb;--muted:#b9c1bc}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-    a{color:inherit}.hero{min-height:94svh;position:relative;display:grid;align-items:end;overflow:hidden;background:#111}
+    a{color:inherit}.topbar{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:linear-gradient(180deg,rgba(5,10,8,.92),rgba(5,10,8,.42),transparent);backdrop-filter:blur(6px)}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:#111;font-weight:1000;font-size:.78rem;line-height:.8;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+    .brand-text{display:flex;flex-direction:column;font-weight:900;line-height:1}.brand-text small{font-size:.64rem;letter-spacing:.14em;color:var(--yellow)}.brand-text strong{font-size:.95rem}
+    .nav{display:flex;gap:8px}.nav a{font-size:.78rem;font-weight:800;text-decoration:none;padding:9px 11px;border-radius:999px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.13)}
+    .hero{min-height:94svh;position:relative;display:grid;align-items:end;overflow:hidden;background:#111}
     .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95)}
     .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.3) 42%,rgba(8,13,11,.96))}
-    .hero__content{position:relative;z-index:1;padding:28px 22px 48px;max-width:760px}.eyebrow{font-size:.78rem;letter-spacing:.18em;font-weight:800;color:var(--yellow)}
+    .hero__content{position:relative;z-index:1;padding:112px 22px 48px;max-width:760px}.eyebrow{font-size:.78rem;letter-spacing:.18em;font-weight:800;color:var(--yellow)}
     h1{font-size:clamp(2.4rem,9vw,5.5rem);line-height:.94;margin:12px 0 18px;max-width:12ch}.lead{font-size:1.08rem;line-height:1.55;color:#e5e9e6;max-width:560px}
     .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:850;border:1px solid rgba(255,255,255,.18)}
     .btn--main{background:var(--yellow);color:#111;border:0}.btn--ghost{background:rgba(0,0,0,.25);backdrop-filter:blur(8px)}
@@ -23,11 +27,21 @@
     .card__body{padding:20px}.card h3{font-size:1.55rem;margin:0 0 8px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}.meta span{font-size:.82rem;color:#d9dfdb;background:#222b26;padding:7px 10px;border-radius:999px}
     .card p{color:#bdc7c1;line-height:1.5;margin:0 0 18px}.card__actions{display:flex;gap:10px;flex-wrap:wrap}.small{min-height:44px;padding:0 16px;font-size:.9rem}.wa{background:var(--green);color:#07150b;border:0}.detail{background:#fff;color:#111;border:0}
     .audio-note{margin-top:15px;padding-top:15px;border-top:1px solid rgba(255,255,255,.08);font-size:.86rem;color:#8f9a94}.footer{text-align:center;color:#8d9791;padding:0 18px 40px}
-    @media(min-width:760px){main{padding-left:28px;padding-right:28px}.grid{grid-template-columns:repeat(2,1fr)}.hero__content{padding-left:8vw}.visual{aspect-ratio:16/11}}
+    .wa-float{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#06150a;text-decoration:none;font-size:1.7rem;font-weight:1000;box-shadow:0 14px 34px rgba(0,0,0,.42);border:3px solid rgba(255,255,255,.18)}
+    @media(max-width:520px){.nav a:first-child{display:none}.brand-text strong{font-size:.84rem}.brand-text small{font-size:.56rem}}
+    @media(min-width:760px){main{padding-left:28px;padding-right:28px}.grid{grid-template-columns:repeat(2,1fr)}.hero__content{padding-left:8vw}.visual{aspect-ratio:16/11}.topbar{padding:15px 5vw}}
   </style>
 </head>
 <body>
-  <header class="hero">
+  <nav class="topbar" aria-label="Navegación principal">
+    <a class="brand" href="#inicio" aria-label="Geoturismo Caviahue">
+      <span class="brand-mark">GEO</span>
+      <span class="brand-text"><small>GEOTURISMO</small><strong>CAVIAHUE</strong></span>
+    </a>
+    <div class="nav"><a href="#inicio">Inicio</a><a href="#experiencias">Experiencias</a></div>
+  </nav>
+
+  <header class="hero" id="inicio">
     <img src="https://geoturismocaviahue.com/wp-content/uploads/2026/04/IMG_20260216_114008.jpg" alt="Ascenso al Volcán Copahue">
     <div class="hero__content">
       <div class="eyebrow">GEOTURISMO CAVIAHUE</div>
@@ -65,6 +79,7 @@
     </section>
   </main>
 
+  <a class="wa-float" href="https://wa.me/5492281493909?text=Hola%2C%20quiero%20consultar%20por%20las%20experiencias%20de%20Geoturismo%20Caviahue" aria-label="Consultar por WhatsApp">✆</a>
   <div class="footer">Geoturismo Caviahue · Caviahue–Copahue · Neuquén</div>
 </body>
 </html>
